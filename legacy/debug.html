@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Race — Track Generator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Race Lab</h1>
+      <p class="sub">Procedural tracks · stat-driven AI racers · genetics</p>
+    </div>
+    <div class="header-right">
+      <div class="day-badge">Day <b id="dayNum">1</b></div>
+      <nav class="tabs">
+        <button class="tab active" data-view="race">Race</button>
+        <button class="tab" data-view="breed">Breed</button>
+        <button class="tab" data-view="leaderboard">Leaderboard</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-race" class="view active">
+    <div class="controls">
+      <div class="control-group">
+        <span class="label">Turns</span>
+        <div class="turns" role="radiogroup" aria-label="Number of turns">
+          <button class="turn-btn" data-turns="2">2</button>
+          <button class="turn-btn" data-turns="3">3</button>
+          <button class="turn-btn" data-turns="4">4</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="label" for="seed">Seed</label>
+        <input id="seed" type="number" value="1" min="0" step="1" />
+      </div>
+
+      <div class="control-group">
+        <label class="label" for="laps">Laps</label>
+        <input id="laps" type="number" value="3" min="1" max="20" step="1" />
+      </div>
+
+      <div class="control-group">
+        <button id="randomize" class="action">Randomize</button>
+        <button id="regen" class="action primary">Generate</button>
+      </div>
+
+      <div class="control-group">
+        <label class="checkbox">
+          <input id="show-center" type="checkbox" />
+          <span>Show centerline</span>
+        </label>
+        <label class="checkbox">
+          <input id="show-line" type="checkbox" checked />
+          <span>Show racing line</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="left">
+        <div class="stage">
+          <canvas id="track"></canvas>
+        </div>
+        <div class="playback">
+          <button id="play" class="action primary">Play</button>
+          <button id="reset" class="action">Reset</button>
+          <div id="readout" class="readout"></div>
+        </div>
+      </div>
+
+      <aside class="racer-panel">
+        <div class="panel-head">
+          <h2>Racers</h2>
+          <button id="reroll" class="action">New racers</button>
+        </div>
+        <div id="leaderboard" class="leaderboard"></div>
+        <div id="cards"></div>
+        <h3 class="feed-title">Jostles</h3>
+        <div id="events" class="events"></div>
+      </aside>
+    </div>
+    </section>
+
+    <section id="view-breed" class="view">
+      <div class="breed">
+        <div class="recent-race">
+          <div class="label">Most recent race <span class="muted">— pick parents from the field</span></div>
+          <div id="recentList" class="recent-list"></div>
+        </div>
+
+        <div class="breed-parents">
+          <div class="parent-col">
+            <label class="label" for="parentA">Parent A</label>
+            <select id="parentA" class="racer-select"></select>
+            <div id="cardA" class="parent-card"></div>
+          </div>
+
+          <div class="breed-center">
+            <button id="breedBtn" class="action primary breed-btn">❤ Breed</button>
+            <p id="breedMsg" class="breed-msg"></p>
+            <button id="addRandom" class="action">+ Random racer</button>
+            <p class="breed-hint">Offspring inherit linked gene pairs from each
+              parent, with a chance to mutate. A stat is the midpoint of its
+              inherited min/max alleles. Breeding needs two different sexes.</p>
+          </div>
+
+          <div class="parent-col">
+            <label class="label" for="parentB">Parent B</label>
+            <select id="parentB" class="racer-select"></select>
+            <div id="cardB" class="parent-card"></div>
+          </div>
+        </div>
+
+        <div id="childPanel" class="child-panel"></div>
+      </div>
+    </section>
+
+    <section id="view-leaderboard" class="view">
+      <div class="hof">
+        <h2>Hall of Fame <span class="muted">— this session's top 10</span></h2>
+        <div id="hof"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/track.js"></script>
+  <script src="js/racer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stable Racer</title>
+</head>
+<body>
+  <!-- persistent status bar — never changes shape -->
+  <header id="hud" class="status"></header>
+
+  <!-- dashboard (management) -->
+  <main id="dashboard" class="dashboard">
+    <div class="dash-col dash-main">
+      <section id="program" class="card"></section>
+      <section id="stable" class="card"></section>
+    </div>
+    <div class="dash-col dash-side">
+      <section id="standings" class="card"></section>
+      <section id="news" class="card"></section>
+      <section id="breed" class="card"></section>
+      <section id="shop" class="card"></section>
+    </div>
+  </main>
+
+  <!-- dedicated race screen -->
+  <section id="raceview" class="raceview hidden">
+    <div class="race-stage"><canvas id="track"></canvas></div>
+    <aside class="race-side">
+      <div id="racecontrols" class="race-controls"></div>
+      <div id="tracer" class="tracer"></div>
+      <div id="racestandings" class="race-standings"></div>
+    </aside>
+  </section>
+
+  <div id="toast" class="toast-fixed"></div>
+  <div id="phasebanner" class="phase-banner"></div>
+  <div id="modal" class="modal hidden"></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

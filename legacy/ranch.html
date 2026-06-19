@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ranch</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>The Ranch</h1>
+      <p class="sub">Your stable &amp; the daily race</p>
+    </div>
+    <div class="header-right">
+      <div class="day-badge">Day <b id="dayNum">1</b></div>
+      <nav class="tabs">
+        <button class="tab active">Ranch</button>
+        <a class="tab" href="debug.html">Debug</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="ranch-layout">
+      <div class="race-area">
+        <div class="class-bar">
+          <span class="label">Race class</span>
+          <div class="class-btns" id="classBtns">
+            <button class="class-btn active" data-class="baby">Baby</button>
+            <button class="class-btn" data-class="30s">30s</button>
+            <button class="class-btn" data-class="60s">60s</button>
+            <button class="class-btn" data-class="90s">90s</button>
+            <button class="class-btn" data-class="elite">Elite</button>
+          </div>
+        </div>
+        <div class="stage">
+          <canvas id="track"></canvas>
+        </div>
+        <div class="playback">
+          <button id="race" class="action primary" disabled>Pick a pet to race</button>
+          <button id="reset" class="action">Reset meet</button>
+          <div id="readout" class="readout"></div>
+        </div>
+
+        <div id="standings" class="standings"></div>
+        <div id="reward" class="reward"></div>
+
+        <div class="opponents">
+          <h3 class="feed-title">Today's opponents <span class="muted">— 5 random racers</span></h3>
+          <div id="opponents" class="opp-list"></div>
+        </div>
+      </div>
+
+      <aside class="ranch-panel">
+        <h2>Your pets <span class="muted">— click one to enter it</span></h2>
+        <div id="pets" class="pet-spots"></div>
+
+        <div class="breed-pen">
+          <h2>Breeding pen <span class="muted">— fill a stall</span></h2>
+          <label class="label" for="penA">Parent A</label>
+          <select id="penA" class="racer-select"></select>
+          <label class="label" for="penB">Parent B</label>
+          <select id="penB" class="racer-select"></select>
+          <button id="penBreed" class="action primary">❤ Breed</button>
+          <p id="penMsg" class="breed-msg"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/track.js"></script>
+  <script src="js/racer.js"></script>
+  <script src="js/ranch.js"></script>
+</body>
+</html>
